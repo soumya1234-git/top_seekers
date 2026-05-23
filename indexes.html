@@ -4,244 +4,289 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Responsive Food Website</title>
+    <!-- Your existing base stylesheet -->
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+    
+    <!-- Added CSS for Loading Skeletons and Empty States -->
+    <style>
+        /* ── Skeleton Loading Animations ── */
+        @keyframes shimmer {
+            0%   { background-position: -400px 0; }
+            100% { background-position:  400px 0; }
+        }
 
+        .skeleton {
+            background: linear-gradient(90deg, #e8e6e1 25%, #f5f3ef 50%, #e8e6e1 75%);
+            background-size: 800px 100%;
+            animation: shimmer 1.4s infinite linear;
+            border-radius: 6px;
+        }
+
+        /* Base structural skeleton containers to inherit main card UI styles */
+        .skeleton-content {
+            pointer-events: none;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            padding-bottom: 10px;
+        }
+
+        /* ── Smooth Load-in Animations ── */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in { 
+            animation: fadeIn 0.5s ease forwards; 
+        }
+
+        /* ── Empty State Layouts ── */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: #fdfdfd;
+            border-radius: 8px;
+            border: 1px dashed #ccc;
+            width: 100%;
+            grid-column: 1 / -1; /* Ensures it spans across all columns in CSS grids */
+        }
+
+        .empty-state .empty-icon {
+            font-size: 3.5rem;
+            color: #888;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.3rem;
+            margin: 0 0 0.5rem;
+            color: #333;
+        }
+
+        .empty-state p {
+            font-size: 0.95rem;
+            color: #666;
+            margin: 0 0 1.5rem;
+            line-height: 1.6;
+        }
+
+        .empty-state .btn {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 20px;
+            background: var(--green, #3B6D11);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .empty-state .btn:hover {
+            background: #2b520d;
+        }
+    </style>
 </head>
 <body>
     <header>
-        <a href="#" class="logo"><img src="logo.png">Foodie</a>
+        <a href="#" class="logo"><img src="logo.png" alt="Logo">Foodie</a>
         <div class="bx bx-menu" id="menu-icon"></div>
         <ul class="navbar">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#Menu">Menu</a></li>
-             <li><a href="#customer">Customer</a></li>
-             <li><a href="#order">Order Now</a></li>
-             
-
+            <li><a href="#customer">Customer</a></li>
+            <li><a href="#order">Order Now</a></li>
         </ul>
     </header>
+
     <section id="home" class="home">
         <div class="home-text">
             <span>Welcome To Our </span>
             <h1>Healthy Food<br>Collection!</h1>
-            <p>we bring you the freshest, most wholesome recipes to fuel your body and energize your soul. From vibrant superfoods to mouthwatering, guilt-free treats, every bite is a step toward a healthier you.</p>
-            <a href="#" class="btn">Our Menu</a>
+            <p>We bring you the freshest, most wholesome recipes to fuel your body and energize your soul. From vibrant superfoods to mouthwatering, guilt-free treats, every bite is a step toward a healthier you.</p>
+            <a href="#Menu" class="btn">Our Menu</a>
         </div>
         <div class="home-img">
-            <img src="salad.png">
+            <img src="salad.png" alt="Salad">
         </div>
-        
     </section>
-    <section class="about" id="about">
-        <h1>Today Deal's</h1>
-        <div class="about-container">
-            <!-- box-1 -->
-            <div class="about-box">
-                <div class="box-img">
-                    <img src="about1.png">
-                </div>
-                <h3>Fresh  & Healthy Salad Deals</h3>
-                <h2>$ 12.4</h2>
-                </div>
-            
-<!-- box-2 -->
 
-    <div class="about-box">
-        <div class="box-img">
-            <img src="about2.png">
-        </div>
-        <h3>Green Goodness Bowls</h3>
-        <h2>$ 16.0</h2>
-    </div>
-        
-        <!-- box-3 -->
-        
-            <div class="about-box">
-                <div class="box-img">
-                    <img src="about3.png">
-                </div>
+    <section class="about" id="about">
+        <h1>Today's Deals</h1>
+        <div class="about-container">
+            <!-- Loading Skeletons -->
+            <div class="about-box skeleton-content"><div class="skeleton" style="height:150px; border-radius:8px 8px 0 0;"></div><div class="skeleton" style="height:16px; width:70%; margin:15px auto;"></div><div class="skeleton" style="height:20px; width:40%; margin:10px auto 20px;"></div></div>
+            <div class="about-box skeleton-content"><div class="skeleton" style="height:150px; border-radius:8px 8px 0 0;"></div><div class="skeleton" style="height:16px; width:70%; margin:15px auto;"></div><div class="skeleton" style="height:20px; width:40%; margin:10px auto 20px;"></div></div>
+            <div class="about-box skeleton-content"><div class="skeleton" style="height:150px; border-radius:8px 8px 0 0;"></div><div class="skeleton" style="height:16px; width:70%; margin:15px auto;"></div><div class="skeleton" style="height:20px; width:40%; margin:10px auto 20px;"></div></div>
+            <div class="about-box skeleton-content"><div class="skeleton" style="height:150px; border-radius:8px 8px 0 0;"></div><div class="skeleton" style="height:16px; width:70%; margin:15px auto;"></div><div class="skeleton" style="height:20px; width:40%; margin:10px auto 20px;"></div></div>
+
+            <!-- Empty State -->
+            <div class="empty-state empty-content">
+                <span class="empty-icon">🥗</span>
+                <h3>No deals today</h3>
+                <p>We are preparing something fresh. Check back later!</p>
+            </div>
+
+            <!-- Real Content -->
+            <div class="about-box real-content">
+                <div class="box-img"><img src="about1.png" alt="Deal 1"></div>
+                <h3>Fresh & Healthy Salad Deals</h3>
+                <h2>$ 12.4</h2>
+            </div>
+            <div class="about-box real-content">
+                <div class="box-img"><img src="about2.png" alt="Deal 2"></div>
+                <h3>Green Goodness Bowls</h3>
+                <h2>$ 16.0</h2>
+            </div>
+            <div class="about-box real-content">
+                <div class="box-img"><img src="about3.png" alt="Deal 3"></div>
                 <h3>Nutritious Salad Variety</h3>
                 <h2>$ 20.8</h2>
             </div>
-                
-                <!-- box-4 -->
-                
-                    <div class="about-box">
-                        <div class="box-img">
-                            <img src="about4.png">
-                        </div>
-                       
-                        <h3>Delicious Salad Specials</h3>
-                        <h2>$ 1.7</h2>
-                    </div>
-                    
+            <div class="about-box real-content">
+                <div class="box-img"><img src="about4.png" alt="Deal 4"></div>
+                <h3>Delicious Salad Specials</h3>
+                <h2>$ 17.5</h2>
+            </div>
         </div>
     </section>
-    <!-- shop -->
-     <section class="Menu" id="Menu">
+
+    <section class="Menu" id="Menu">
         <div class="heading">
             <h2>Our Menu</h2>
-            <p>"Fresh flavors, great taste—every bite delights!" "Fresh flavors, great taste—every bite delights!"</p>
+            <p>"Fresh flavors, great taste—every bite delights!"</p>
         </div>
         <div class="Menu-container">
-            <div class="Menu-box">
-                <div class="Menu-img">
-                    <img src="shop1.jpg" alt="shop1">
-                   
+            <!-- Loading Skeletons -->
+            <div class="Menu-box skeleton-content"><div class="skeleton" style="height: 200px; border-radius:8px 8px 0 0;"></div><div class="skeleton" style="height:16px; width:65%; margin:15px;"></div><div class="skeleton" style="height:20px; width:35%; margin:0 15px 15px;"></div><div class="skeleton" style="height:35px; width:35px; border-radius:50%; margin:10px 15px 15px;"></div></div>
+            <div class="Menu-box skeleton-content"><div class="skeleton" style="height: 200px; border-radius:8px 8px 0 0;"></div><div class="skeleton" style="height:16px; width:65%; margin:15px;"></div><div class="skeleton" style="height:20px; width:35%; margin:0 15px 15px;"></div><div class="skeleton" style="height:35px; width:35px; border-radius:50%; margin:10px 15px 15px;"></div></div>
+            <div class="Menu-box skeleton-content"><div class="skeleton" style="height: 200px; border-radius:8px 8px 0 0;"></div><div class="skeleton" style="height:16px; width:65%; margin:15px;"></div><div class="skeleton" style="height:20px; width:35%; margin:0 15px 15px;"></div><div class="skeleton" style="height:35px; width:35px; border-radius:50%; margin:10px 15px 15px;"></div></div>
+            <div class="Menu-box skeleton-content"><div class="skeleton" style="height: 200px; border-radius:8px 8px 0 0;"></div><div class="skeleton" style="height:16px; width:65%; margin:15px;"></div><div class="skeleton" style="height:20px; width:35%; margin:0 15px 15px;"></div><div class="skeleton" style="height:35px; width:35px; border-radius:50%; margin:10px 15px 15px;"></div></div>
+            <div class="Menu-box skeleton-content"><div class="skeleton" style="height: 200px; border-radius:8px 8px 0 0;"></div><div class="skeleton" style="height:16px; width:65%; margin:15px;"></div><div class="skeleton" style="height:20px; width:35%; margin:0 15px 15px;"></div><div class="skeleton" style="height:35px; width:35px; border-radius:50%; margin:10px 15px 15px;"></div></div>
+            <div class="Menu-box skeleton-content"><div class="skeleton" style="height: 200px; border-radius:8px 8px 0 0;"></div><div class="skeleton" style="height:16px; width:65%; margin:15px;"></div><div class="skeleton" style="height:20px; width:35%; margin:0 15px 15px;"></div><div class="skeleton" style="height:35px; width:35px; border-radius:50%; margin:10px 15px 15px;"></div></div>
 
-                </div>
+            <!-- Empty State -->
+            <div class="empty-state empty-content">
+                <span class="empty-icon">🍽️</span>
+                <h3>Menu currently unavailable</h3>
+                <p>Our chefs are updating the menu. Check back shortly!</p>
+                <a href="#order" class="btn">Place Custom Order</a>
+            </div>
+
+            <!-- Real Content -->
+            <div class="Menu-box real-content">
+                <div class="Menu-img"><img src="shop1.jpg" alt="shop1"></div>
                 <h3>Nutri Feast</h3>
                 <h2>$ 17.8</h2>
-                
                 <i class='bx bxs-cart-add'></i>
-                
-                
             </div>
-            <div class="Menu-box">
-                <div class="Menu-img">
-                    <img src="shop2.jpg" alt="shop1">
-                </div>
+            <div class="Menu-box real-content">
+                <div class="Menu-img"><img src="shop2.jpg" alt="shop2"></div>
                 <h3>Earthy Eats</h3>
                 <h2>$ 14.2</h2>
                 <i class='bx bxs-cart-add'></i>
-               
-                
             </div>
-            <div class="Menu-box">
-                <div class="Menu-img">
-                    <img src="shop3.jpg" alt="shop1">
-                   
-
-                </div>
+            <div class="Menu-box real-content">
+                <div class="Menu-img"><img src="shop3.jpg" alt="shop3"></div>
                 <h3>The Gourmet Bowl</h3>
                 <h2>$ 12.4</h2>
                 <i class='bx bxs-cart-add'></i>
-                
             </div>
-            <div class="Menu-box">
-                <div class="Menu-img">
-                    <img src="shop4.jpg" alt="shop1">
-                   
-
-                </div>
+            <div class="Menu-box real-content">
+                <div class="Menu-img"><img src="shop4.jpg" alt="shop4"></div>
                 <h3>Herb Salad</h3>
                 <h2>$ 13.9</h2>
                 <i class='bx bxs-cart-add'></i>
-                
             </div>
-            <div class="Menu-box">
-                <div class="Menu-img">
-                    <img src="shop5.jpg" alt="shop1">
-                    <box-icon name='heart' ></box-icon>
-
-                </div>
+            <div class="Menu-box real-content">
+                <div class="Menu-img"><img src="shop5.jpg" alt="shop5"><box-icon name='heart'></box-icon></div>
                 <h3>Green Bliss</h3>
                 <h2>$ 30.6</h2>
                 <i class='bx bxs-cart-add'></i>
-                
             </div>
-            <div class="Menu-box">
-                <div class="Menu-img">
-                    <img src="shop6.jpg" alt="shop1">
-                   
-
-                </div>
+            <div class="Menu-box real-content">
+                <div class="Menu-img"><img src="shop6.jpg" alt="shop6"></div>
                 <h3>Creamy Mushroom</h3>
                 <h2>$ 19.2</h2>
                 <i class='bx bxs-cart-add'></i>
             </div>
         </div>
-     </section>
-     <section class="customer" id="customer">
+    </section>
+
+    <section class="customer" id="customer">
         <div class="heading">
-            <h2>Our Customer's</h2>
-            <p>"Fresh flavors, great taste—every bite delights!""Fresh flavors, great taste—every bite delights!"</p>
+            <h2>Our Customers</h2>
+            <p>"Fresh flavors, great taste—every bite delights!"</p>
         </div>
         <div class="customer-container">
-            <div class="box">
-                <img src="cc1.jpg">
+            <!-- Loading Skeletons -->
+            <div class="box skeleton-content"><div class="skeleton" style="width:70px; height:70px; border-radius:50%; margin:0 auto 15px;"></div><div class="skeleton" style="height:12px; width:80%; margin:0 auto 10px;"></div><div class="skeleton" style="height:12px; width:90%; margin:0 auto 10px;"></div><div class="skeleton" style="height:12px; width:60%; margin:0 auto 20px;"></div><div class="skeleton" style="height:18px; width:50%; margin:0 auto;"></div></div>
+            <div class="box skeleton-content"><div class="skeleton" style="width:70px; height:70px; border-radius:50%; margin:0 auto 15px;"></div><div class="skeleton" style="height:12px; width:80%; margin:0 auto 10px;"></div><div class="skeleton" style="height:12px; width:90%; margin:0 auto 10px;"></div><div class="skeleton" style="height:12px; width:60%; margin:0 auto 20px;"></div><div class="skeleton" style="height:18px; width:50%; margin:0 auto;"></div></div>
+            <div class="box skeleton-content"><div class="skeleton" style="width:70px; height:70px; border-radius:50%; margin:0 auto 15px;"></div><div class="skeleton" style="height:12px; width:80%; margin:0 auto 10px;"></div><div class="skeleton" style="height:12px; width:90%; margin:0 auto 10px;"></div><div class="skeleton" style="height:12px; width:60%; margin:0 auto 20px;"></div><div class="skeleton" style="height:18px; width:50%; margin:0 auto;"></div></div>
+
+            <!-- Empty State -->
+            <div class="empty-state empty-content">
+                <span class="empty-icon">💬</span>
+                <h3>No reviews yet</h3>
+                <p>Be the first to share your experience with our healthy food!</p>
+                <a href="#order" class="btn">Order & Review</a>
+            </div>
+
+            <!-- Real Content -->
+            <div class="box real-content">
+                <img src="cc1.jpg" alt="Customer 1">
                 <div class="stars">
-                    <i class='bx bxs-star'></i>
-                    <i class='bx bxs-star'></i>
-                    <i class='bx bxs-star'></i>
-                    <i class='bx bxs-star'></i>
-                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
                 </div>
-                    <p>"Great taste and amazing variety. Highly recommend to anyone looking for a healthy diet. The portion sizes are perfect, and the flavors are outstanding!"</p>
-                    <h2>Soumya Chandel</h2>
-                
+                <p>"Great taste and amazing variety. Highly recommend to anyone looking for a healthy diet. The portion sizes are perfect, and the flavors are outstanding!"</p>
+                <h2>Soumya Chandel</h2>
+            </div>
+            <div class="box real-content">
+                <img src="cc2.jpg" alt="Customer 2">
+                <div class="stars">
+                    <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star-half'></i><i class='bx bxs-star-full'></i>
                 </div>
-                <div class="box">
-                    <img src="cc2.jpg">
-                    <div class="stars">
-                        <i class='bx bxs-star'></i>
-                        <i class='bx bxs-star'></i>
-                        <i class='bx bxs-star'></i>
-                        <i class='bx bxs-star-half'></i>
-                        <i class='bx bxs-star-full'></i>
-                    </div>
-                        <p>"Delicious, nutritious, and affordable. This is my go-to place for healthy meals. The variety of options keeps me coming back!"</p>
-                        <h2>Nidhi Singh</h2>
-                   
+                <p>"Delicious, nutritious, and affordable. This is my go-to place for healthy meals. The variety of options keeps me coming back!"</p>
+                <h2>Nidhi Singh</h2>
+            </div>
+            <div class="box real-content">
+                <img src="cc3.jpg" alt="Customer 3">
+                <div class="stars">
+                    <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star-half'></i>
                 </div>
-                <div class="box">
-                    <img src="cc3.jpg">
-                    <div class="stars">
-                        <i class='bx bxs-star'></i>
-                        <i class='bx bxs-star'></i>
-                        <i class='bx bxs-star'></i>
-                        <i class='bx bxs-star'></i>
-                        <i class='bx bxs-star-half'></i>
-                    </div>
-                        <p>"Absolutely love the freshness of the ingredients! The best healthy food I've ever had. I feel energized and satisfied after every meal!"</p>
-                        <h2>Vishal Singh</h2>
-                    
-                </div>
-            
+                <p>"Absolutely love the freshness of the ingredients! The best healthy food I've ever had. I feel energized and satisfied after every meal!"</p>
+                <h2>Vishal Singh</h2>
+            </div>
         </div>
-     </section>
-     <section class="order" id="order">
-        <div >
-            <h1><span>Order</span>Now</h1>
-            <div class="order_main">                
+    </section>
+
+    <section class="order" id="order">
+        <div>
+            <h1><span>Order</span> Now</h1>
+            <div class="order_main">
                 <div class="order_image">
-                    <img src="image_1.jpg">
+                    <img src="image_1.jpg" alt="Order Image">
                 </div>
                 <form action="#">
-                    <div class="input">
-                        <p>Name</p>
-                        <input type="text" placeholder="your name">
-                    </div>
-                    <div class="input">
-                        <p>Email</p>
-                        <input type="email" placeholder="your email">
-                    </div>
-                    <div class="input">
-                        <p>Number</p>
-                        <input placeholder="your number">
-                    </div>
-                    <div class="input">
-                        <p>How Much</p>
-                        <input type="number" placeholder="how many order">
-                    </div>
-                    <div class="input">
-                        <p>Your order</p>
-                        <input placeholder="food name">
-                    </div>
-                    <div class="input">
-                        <p>Address</p>
-                        <input placeholder="your address">
-                    </div>
+                    <div class="input"><p>Name</p><input type="text" placeholder="your name"></div>
+                    <div class="input"><p>Email</p><input type="email" placeholder="your email"></div>
+                    <div class="input"><p>Number</p><input placeholder="your number"></div>
+                    <div class="input"><p>How Much</p><input type="number" placeholder="how many order"></div>
+                    <div class="input"><p>Your order</p><input placeholder="food name"></div>
+                    <div class="input"><p>Address</p><input placeholder="your address"></div>
                     <a href='#' class="order_btn">Order Now</a>
                 </form>
             </div>
         </div>
-     </section>
-     
-     <footer>
+    </section>
+
+    <footer>
         <div class="footer-container">
             <div class="footer-logo">
                 <img src="logo.png" alt="Food Logo">
@@ -251,7 +296,7 @@
                 <h3>Quick Links</h3>
                 <ul>
                     <li><a href="#about">About Us</a></li>
-                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#Menu">Menu</a></li>
                     <li><a href="#order">Order Online</a></li>
                     <li><a href="#blog">Blog</a></li>
                     <li><a href="#contact">Contact Us</a></li>
@@ -260,10 +305,10 @@
             <div class="footer-social">
                 <h3>Follow Us</h3>
                 <div class="social-icons">
-                    <a href="#" class="social-icon"><img src="facebook.jpg"alt="Facebook"></a>
-                    <a href="#" class="social-icon"><img src="insta.jpg"alt="Instagram"></a>
-                    <a href="#" class="social-icon"><img src="twitter.png"alt="Twitter"></a>
-                    <a href="#" class="social-icon"><img src="pinterest.png"alt="Pinterest"></a>
+                    <a href="#" class="social-icon"><img src="facebook.jpg" alt="Facebook"></a>
+                    <a href="#" class="social-icon"><img src="insta.jpg" alt="Instagram"></a>
+                    <a href="#" class="social-icon"><img src="twitter.png" alt="Twitter"></a>
+                    <a href="#" class="social-icon"><img src="pinterest.png" alt="Pinterest"></a>
                 </div>
             </div>
             <div class="footer-newsletter">
@@ -284,16 +329,68 @@
             <p>&copy; 2025 Food Website. All rights reserved.</p>
         </div>
     </footer>
+    
     <div class="back-to-top">
         <button onclick="window.scrollTo({top: 0, behavior: 'smooth'});">Back to Top</button>
-    </div>           
-</section>
-     <script src="scripts.js"> </script>
-     </body>
-
-</html>
-
+    </div>
     
-        
-     
-               
+    <!-- Unified Script Logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Mobile Menu Logic
+            const menuIcon = document.getElementById('menu-icon');
+            const navbar = document.querySelector('.navbar');
+            if(menuIcon && navbar) {
+                menuIcon.addEventListener('click', () => {
+                    navbar.classList.toggle('active');
+                });
+            }
+
+            // Defines which sections we are animating
+            // NOTE: change "hasData: true" to "false" to test the empty state UI!
+            const dynamicSections = [
+                { id: 'about', containerClass: '.about-container', hasData: true },
+                { id: 'Menu', containerClass: '.Menu-container', hasData: true }, 
+                { id: 'customer', containerClass: '.customer-container', hasData: true }
+            ];
+
+            dynamicSections.forEach(section => {
+                const sectionContainer = document.querySelector(`#${section.id} ${section.containerClass}`);
+                if (!sectionContainer) return;
+
+                // Grab all 3 types of dynamically rendered blocks
+                const realItems = sectionContainer.querySelectorAll('.real-content');
+                const skeletonItems = sectionContainer.querySelectorAll('.skeleton-content');
+                const emptyState = sectionContainer.querySelector('.empty-content');
+
+                // 1. Initial State: Hide real items and empty state, show only skeletons
+                realItems.forEach(item => item.style.display = 'none');
+                if (emptyState) emptyState.style.display = 'none';
+
+                // 2. Simulate API data fetching (1.5 seconds)
+                setTimeout(() => {
+                    // Hide skeletons
+                    skeletonItems.forEach(item => item.style.display = 'none');
+
+                    // Render logic based on data availability
+                    if (section.hasData) {
+                        // Show real items and apply animation
+                        realItems.forEach((item, index) => {
+                            item.style.display = ''; // Fallback to CSS default (block, flex, grid-item)
+                            item.classList.add('fade-in');
+                            // Stagger the animation slightly for a "waterfall" effect
+                            item.style.animationDelay = `${index * 0.1}s`;
+                        });
+                    } else {
+                        // Show Empty State UI
+                        if (emptyState) {
+                            emptyState.style.display = 'block';
+                            emptyState.classList.add('fade-in');
+                        }
+                    }
+                }, 1500); 
+            });
+        });
+    </script>
+</body>
+</html>
