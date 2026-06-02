@@ -14,23 +14,30 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
-// NSoC 2026: Cafe Cart and Bill Calculator Logic
+// NSoC 2026: Cafe Cart and Bill Calculator Logic (Fixed & Robust Version)
 let cart = [];
 let totalAmount = 0;
 
 function updateCartUI() {
     const container = document.getElementById('cart-items-container');
     const totalSpan = document.getElementById('cart-total-amount');
-    const emptyMsg = document.getElementById('empty-cart-msg');
+    
     if (!container || !totalSpan) return;
+
     container.innerHTML = '';
+    
     if (cart.length === 0) {
-        if (emptyMsg) emptyMsg.style.display = 'block';
+        const emptyMsg = document.createElement('p');
+        emptyMsg.id = 'empty-cart-msg';
+        emptyMsg.style.textAlign = 'center';
+        emptyMsg.style.color = '#777';
+        emptyMsg.innerText = 'Your cart is empty. Add delicious items to start!';
         container.appendChild(emptyMsg);
+        
         totalSpan.innerText = '₹0.00';
         return;
     }
-    if (emptyMsg) emptyMsg.style.display = 'none';
+
     cart.forEach((item, index) => {
         const itemRow = document.createElement('div');
         itemRow.style.display = 'flex';
@@ -53,6 +60,7 @@ function updateCartUI() {
         `;
         container.appendChild(itemRow);
     });
+
     totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
     totalSpan.innerText = `₹${totalAmount.toFixed(2)}`;
 }
@@ -65,10 +73,20 @@ window.changeQuantity = function(index, change) {
 
 window.addItemToCart = function(name, price) {
     const existingItem = cart.find(item => item.name === name);
-    if (existingItem) { existingItem.quantity += 1; } 
-    else { cart.push({ name: name, price: price, quantity: 1 }); }
+    if (existingItem) { 
+        existingItem.quantity += 1; 
+    } else { 
+        cart.push({ name: name, price: price, quantity: 1 }); 
+    }
+    
     updateCartUI();
-    document.getElementById('cafe-cart-section').scrollIntoView({ behavior: 'smooth' });
+    
+    const cartSection = document.getElementById('cafe-cart-section');
+    if (cartSection) {
+        cartSection.scrollIntoView({ behavior: 'smooth' });
+    }
 };
 
-setTimeout(() => { window.addItemToCart('Delicious Fresh Salad', 120); }, 1500);
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => { window.addItemToCart('Delicious Fresh Salad', 120); }, 1500);
+});
