@@ -289,6 +289,20 @@
     </div>           
 </section>
      <script src="scripts.js"> </script>
+     <!-- NSoC 2026: Interactive Cafe Cart Section -->
+<div id="cafe-cart-section" style="margin: 50px auto; padding: 20px; max-width: 600px; background: #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 8px; font-family: sans-serif; color: #333;">
+    <h2 style="text-align: center; border-bottom: 2px solid #ffbe33; padding-bottom: 10px; color: #222;">🛒 Your Cafe Cart</h2>
+    <div id="cart-items-container" style="margin: 20px 0;">
+        <p style="text-align: center; color: #777;" id="empty-cart-msg">Your cart is empty. Add delicious items to start!</p>
+    </div>
+    <div style="border-top: 1px solid #eee; padding-top: 15px; font-size: 18px; font-weight: bold; display: flex; justify-content: space-between;">
+        <span>Total Bill:</span>
+        <span id="cart-total-amount">₹0.00</span>
+    </div>
+    <button id="checkout-btn" style="width: 100%; background: #ffbe33; color: #fff; border: none; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 25px; margin-top: 20px; cursor: pointer; transition: 0.3s;" onclick="alert('Order Placed Successfully! Enjoy your meal ☕🍕')">
+        Place Order From Home
+    </button>
+</div>
      </body>
 
 </html>
