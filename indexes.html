@@ -23,62 +23,66 @@
 
         </ul>
     </header>
-    <section id="home" class="home">
-        <div class="home-text">
-            <span>Welcome To Our </span>
-            <h1>Healthy Food<br>Collection!</h1>
-            <p>we bring you the freshest, most wholesome recipes to fuel your body and energize your soul. From vibrant superfoods to mouthwatering, guilt-free treats, every bite is a step toward a healthier you.</p>
-            <a href="#" class="btn">Our Menu</a>
-        </div>
-        <div class="home-img">
-            <img src="salad.png">
-        </div>
-        
-    </section>
-    <section class="about" id="about">
-        <h1>Today Deal's</h1>
-        <div class="about-container">
-            <!-- box-1 -->
-            <div class="about-box">
-                <div class="box-img">
-                    <img src="about1.png">
-                </div>
-                <h3>Fresh  & Healthy Salad Deals</h3>
-                <h2>$ 12.4</h2>
-                </div>
-            
-<!-- box-2 -->
-
-    <div class="about-box">
-        <div class="box-img">
-            <img src="about2.png">
-        </div>
-        <h3>Green Goodness Bowls</h3>
-        <h2>$ 16.0</h2>
+<section id="home" class="home">
+    <div class="home-text">
+        <span>Welcome To Our</span>
+        <h1>Healthy Food<br>Collection!</h1>
+        <p>
+            We bring you the freshest, most wholesome recipes to fuel your body
+            and energize your soul. From vibrant superfoods to mouthwatering,
+            guilt-free treats, every bite is a step toward a healthier you.
+        </p>
+        <a href="#" class="btn">Our Menu</a>
     </div>
-        
-        <!-- box-3 -->
-        
-            <div class="about-box">
-                <div class="box-img">
-                    <img src="about3.png">
-                </div>
-                <h3>Nutritious Salad Variety</h3>
-                <h2>$ 20.8</h2>
+
+    <div class="home-img">
+        <img src="salad.png" alt="Healthy Salad">
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h1>Today's Deals</h1>
+
+    <div class="about-container">
+
+        <!-- Box 1 -->
+        <div class="about-box">
+            <div class="box-img">
+                <img src="about1.png" alt="Fresh Healthy Salad">
             </div>
-                
-                <!-- box-4 -->
-                
-                    <div class="about-box">
-                        <div class="box-img">
-                            <img src="about4.png">
-                        </div>
-                       
-                        <h3>Delicious Salad Specials</h3>
-                        <h2>$ 1.7</h2>
-                    </div>
-                    
+            <h3>Fresh & Healthy Salad Deals</h3>
+            <h2>$12.4</h2>
         </div>
+
+        <!-- Box 2 -->
+        <div class="about-box">
+            <div class="box-img">
+                <img src="about2.png" alt="Green Goodness Bowls">
+            </div>
+            <h3>Green Goodness Bowls</h3>
+            <h2>$16.0</h2>
+        </div>
+
+        <!-- Box 3 -->
+        <div class="about-box">
+            <div class="box-img">
+                <img src="about3.png" alt="Nutritious Salad Variety">
+            </div>
+            <h3>Nutritious Salad Variety</h3>
+            <h2>$20.8</h2>
+        </div>
+
+        <!-- Box 4 -->
+        <div class="about-box">
+            <div class="box-img">
+                <img src="about4.png" alt="Delicious Salad Specials">
+            </div>
+            <h3>Delicious Salad Specials</h3>
+            <h2>$1.7</h2>
+        </div>
+
+    </div>
+</section>
     </section>
     <!-- shop -->
      <section class="Menu" id="Menu">
@@ -86,70 +90,96 @@
             <h2>Our Menu</h2>
             <p>"Fresh flavors, great taste—every bite delights!" "Fresh flavors, great taste—every bite delights!"</p>
         </div>
+
+        <div class="filter-buttons">
+            <button onclick="filterMenu('all')">All</button>
+            <button onclick="filterMenu('salads')">Salads</button>
+            <button onclick="filterMenu('bowls')">Bowls</button>
+            <button onclick="filterMenu('specials')">Specials</button>
+        </div>
+
         <div class="Menu-container">
-            <div class="Menu-box">
+            <div class="Menu-box" data-category="bowls">
                 <div class="Menu-img">
                     <img src="shop1.jpg" alt="shop1">
                    
 
                 </div>
                 <h3>Nutri Feast</h3>
+                <p>Category:Bowls</p>
+                <p>⭐ 4.5</p>
+                <p>Calories: 330 kcal</p>
                 <h2>$ 17.8</h2>
                 
                 <i class='bx bxs-cart-add'></i>
                 
                 
             </div>
-            <div class="Menu-box">
+            <div class="Menu-box" data-category="salads">
                 <div class="Menu-img">
                     <img src="shop2.jpg" alt="shop1">
                 </div>
                 <h3>Earthy Eats</h3>
+                <p>Category: Salads</p>
+                <p>⭐ 4.3</p>
+                <p>Calories: 270 kcal</p>
                 <h2>$ 14.2</h2>
                 <i class='bx bxs-cart-add'></i>
                
                 
             </div>
-            <div class="Menu-box">
+            <div class="Menu-box" data-category="bowls">
                 <div class="Menu-img">
                     <img src="shop3.jpg" alt="shop1">
                    
 
                 </div>
                 <h3>The Gourmet Bowl</h3>
+                <p>Category: Bowls</p>
+                <p>⭐ 4.7</p>
+                <p>Calories: 250 kcal</p>
                 <h2>$ 12.4</h2>
                 <i class='bx bxs-cart-add'></i>
                 
             </div>
-            <div class="Menu-box">
+            <div class="Menu-box" data-category="specials">
                 <div class="Menu-img">
                     <img src="shop4.jpg" alt="shop1">
                    
 
                 </div>
                 <h3>Herb Salad</h3>
+                <p>Category: Specials</p>
+                <p>⭐ 4.4</p>
+                <p>Calories: 360 kcal</p>
                 <h2>$ 13.9</h2>
                 <i class='bx bxs-cart-add'></i>
                 
             </div>
-            <div class="Menu-box">
+            <div class="Menu-box" data-category="salads">
                 <div class="Menu-img">
                     <img src="shop5.jpg" alt="shop1">
                     <box-icon name='heart' ></box-icon>
 
                 </div>
                 <h3>Green Bliss</h3>
+                <p>Category: Salads</p>
+                <p>⭐ 4.8</p>
+                <p>Calories: 280 kcal</p>
                 <h2>$ 30.6</h2>
                 <i class='bx bxs-cart-add'></i>
                 
             </div>
-            <div class="Menu-box">
+            <div class="Menu-box" data-category="bowls">
                 <div class="Menu-img">
                     <img src="shop6.jpg" alt="shop1">
                    
 
                 </div>
                 <h3>Creamy Mushroom</h3>
+                <p>Category: Bowls</p>
+                <p>⭐ 4.7</p>
+                <p>Calories: 300 kcal</p>
                 <h2>$ 19.2</h2>
                 <i class='bx bxs-cart-add'></i>
             </div>
